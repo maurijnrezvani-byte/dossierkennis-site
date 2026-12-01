@@ -566,12 +566,13 @@
   });
   // voorbeeld:eind
   // Zet hier de code van je Tally-formulier neer (het stukje na tally.so/r/).
-  var TALLY_ID = "lboqG6";
+  // Sinds 1 dec 2026 hetzelfde formulier als de andere gemeenten (was lboqG6).
+  var TALLY_ID = "gbeaWd";
 
   var vak = document.getElementById("formulier");
   if (TALLY_ID) {
     var iframe = document.createElement("iframe");
-    iframe.src = "https://tally.so/embed/" + TALLY_ID + "?hideTitle=1&transparentBackground=1&dynamicHeight=1";
+    iframe.src = "https://tally.so/embed/" + TALLY_ID + "?gemeente=amsterdam&maat=groot&hideTitle=1&transparentBackground=1&dynamicHeight=1";
     iframe.title = "Aanmelden";
     iframe.loading = "lazy";
     vak.appendChild(iframe);
