@@ -251,6 +251,9 @@
     .gemeentelijst a { display: block; padding: 11px 0; }
   }
 /* huisstijl:eind */
+  .maker { display: flex; gap: 20px; align-items: flex-start; }
+  .maker img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 4px; }
+  @media (max-width: 480px) { .maker { flex-direction: column; } .maker img { width: 96px; height: 96px; } }
 </style>
 </head>
 <body>
@@ -274,7 +277,10 @@
 
   <section>
     <h2>Wie maakt dit</h2>
-    <p>Dossierkennis is gemaakt door Maurijn Rezvani. Het begon in oktober 2026 als test in Amsterdam: helpt een wekelijks overzicht per onderwerp mensen die de gemeenteraad volgen?</p>
+    <div class="maker">
+      <img src="maurijn.jpg" alt="Maurijn Rezvani" width="112" height="112">
+      <p>Dossierkennis is gemaakt door Maurijn Rezvani. Het begon in oktober 2026 als test in Amsterdam: helpt een wekelijks overzicht per onderwerp mensen die de gemeenteraad volgen?</p>
+    </div>
     <p>De nieuwsbrief is gebaseerd op openbare informatie van de gemeenteraad en op nieuws uit lokale en landelijke media. De samenvattingen worden geschreven met AI en daarna gecontroleerd. Bij elk punt staat een link naar de bron.</p>
   </section>
 

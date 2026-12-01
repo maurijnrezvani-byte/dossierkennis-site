@@ -296,10 +296,12 @@
   ul.inpers .bron { display: block; font-family: var(--sans); font-size: 14px; color: var(--grijs); margin-top: 2px; }
   .contactblok { background: var(--vlak); border-radius: var(--hoek-l); padding: 24px 28px; }
   .contactblok p { margin: 0 0 6px; }
+  .contactblok.met-foto { display: flex; gap: 24px; align-items: flex-start; }
+  .contactblok .portret { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
   .contactblok .naam { font-family: var(--sans); font-weight: 700; font-size: 19px; }
   .vrij { font-family: var(--sans); font-size: 15px; margin-top: 16px !important; }
   @media (max-width: 900px) { ul.beelden { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { ul.beelden { grid-template-columns: 1fr; } .pers-film { max-width: none; } .contactblok { padding: 20px; } }
+  @media (max-width: 600px) { ul.beelden { grid-template-columns: 1fr; } .contactblok.met-foto { flex-direction: column; gap: 16px; } .contactblok .portret { width: 80px; height: 80px; } .pers-film { max-width: none; } .contactblok { padding: 20px; } }
 
 </style>
 </head>
@@ -387,12 +389,14 @@
 
   <section>
     <h2>Contact</h2>
-    <div class="contactblok">
+    <div class="contactblok met-foto">
+      <img class="portret" src="maurijn.jpg" alt="Maurijn Rezvani" width="96" height="96">
+      <div>
       <p class="naam">Maurijn Rezvani</p>
       <p><a href="mailto:info@dossierkennis.com">info@dossierkennis.com</a></p>
-      <p><a href="tel:+31657775788">06 57 77 57 88</a></p>
       <p><a href="https://www.linkedin.com/company/dossierkennis" rel="noopener">LinkedIn: Dossierkennis</a></p>
       <p class="vrij">Het filmpje en de schermafbeeldingen zijn vrij te gebruiken bij berichtgeving over Dossierkennis.</p>
+      </div>
     </div>
     <p>Dossierkennis is een dienst van de eenmanszaak van Maurijn Rezvani.</p>
   </section>
