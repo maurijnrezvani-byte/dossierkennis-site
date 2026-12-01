@@ -265,6 +265,9 @@
   .ed-item:first-of-type { border-top: 0; padding-top: 0; }
   .ed-meta { font-family: var(--sans); font-size: 12px; color: var(--grijs); margin: 0 0 4px; }
   .ed-status { font-weight: 700; color: var(--labeltekst); }
+  /* Nieuwslabels (1 dec 2026, zoals in de mail): gemeente licht blauw vlak, Landelijk omlijnd */
+  .ed-lab { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px 2px; margin-right: 8px; border: 1px solid #E6E7F8; background: #E6E7F8; color: #0008B8; }
+  .ed-lab-landelijk { background: none; border-color: #D9DCE0; color: var(--labeltekst); }
   .ed-item h6 { font-family: var(--serif); font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
   .ed-item h6 a { color: var(--inkt); text-decoration: none; }
   .ed-item h6 a::after { content: " \2197"; color: var(--accent); font-family: var(--sans); font-size: .8em; }
@@ -554,6 +557,15 @@
   @media (max-width: 600px) {
     .mailtelefoon { --mt-b: 290px; --mt-h: 480px; }
   }
+
+  .opening .snelaanmeld { margin-top: 28px; }
+  .snelaanmeld .zoek { min-width: 0; flex: 1; }
+  .aanmeld-raster .snel-hint { color: var(--tekst, #141414); background: #eef0fb; border-left: 3px solid var(--accent); padding: 12px 14px; }
+  @media (max-width: 560px) {
+    .snelaanmeld .zoekrij { flex-direction: column; gap: 8px; }
+    .snelaanmeld .zoek { flex: none; border-right: 1px solid rgb(184, 188, 194); border-radius: var(--hoek); }
+    .snelaanmeld .zoekrij .knop { border-radius: var(--hoek); justify-content: center; }
+  }
 </style>
 </head>
 <body class="gemeentepagina">
@@ -580,7 +592,7 @@
         <p class="klein">Geen betaalgegevens nodig. Daarna € 4 per maand of € 40 per jaar; de proef stopt vanzelf. <a href="#voorbeeld">Bekijk eerst een voorbeeld</a></p>
       </div>
       <div class="vb-paneel">
-        <figure class="mailtelefoon" data-mail="voorbeeld/gedeeld/wonen.html" data-mails="voorbeeld/gedeeld/armoede-werk-inkomen.html|voorbeeld/gedeeld/mobiliteit-openbare-ruimte.html"><div class="mt-toestel"></div></figure>
+        <figure class="mailtelefoon" data-mail="voorbeeld/gedeeld/telefoon/wonen.html" data-mails="voorbeeld/gedeeld/telefoon/armoede-werk-inkomen.html|voorbeeld/gedeeld/telefoon/mobiliteit-openbare-ruimte.html"><div class="mt-toestel"></div></figure>
       </div>
     </div>
   </div>
@@ -638,7 +650,7 @@
         <p class="bovenregel">Aanmelden</p>
         <h2>Aanmelden voor Hardenberg</h2>
         <p>Hardenberg staat klaar: meld je aan, dan krijg je de nieuwsbrief vanaf volgende week. De proef duurt 8 edities. Wil je daarna door, dan krijg je in week 7 een knop om te betalen; anders stopt de wekelijkse mail vanzelf en krijg je nog 3 keer een korte maandmail met de hoofdpunten, die je ook kunt afzeggen.</p>
-        <p class="privacy">Je naam, e-mailadres en keuze gebruik ik alleen om je de nieuwsbrief te sturen. Lees in de <a href="privacy.html">privacytekst</a> welke diensten ik gebruik en wat je rechten zijn. Na de gratis periode gelden de <a href="voorwaarden.html">voorwaarden</a>.</p>
+        <p class="privacy">Je e-mailadres en keuze gebruik ik alleen om je de nieuwsbrief te sturen. Lees in de <a href="privacy.html">privacytekst</a> welke diensten ik gebruik en wat je rechten zijn. Na de gratis periode gelden de <a href="voorwaarden.html">voorwaarden</a>.</p>
       </div>
       <div class="formulier"><iframe data-tally-src="https://tally.so/embed/gbeaWd?gemeente=hardenberg&maat=middel&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Aanmelden"></iframe></div>
     </div>
@@ -691,8 +703,10 @@
       document.getElementById('voorbeeld-mail').src = b.getAttribute('data-src');
     });
   });
-  document.querySelectorAll('iframe[data-tally-src]').forEach(function (f) { f.src = f.getAttribute('data-tally-src'); });
-  var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js'; document.body.appendChild(s);
+  // Tally zelf het formulier laten laden: alleen dan groeit het vak mee met het formulier (1 dec 2026)
+  var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js';
+  s.onload = function () { if (window.Tally) Tally.loadEmbeds(); };
+  document.body.appendChild(s);
 
   // Beweging, zoals op de voorpagina
   (function () {

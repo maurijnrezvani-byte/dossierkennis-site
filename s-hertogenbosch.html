@@ -265,6 +265,9 @@
   .ed-item:first-of-type { border-top: 0; padding-top: 0; }
   .ed-meta { font-family: var(--sans); font-size: 12px; color: var(--grijs); margin: 0 0 4px; }
   .ed-status { font-weight: 700; color: var(--labeltekst); }
+  /* Nieuwslabels (1 dec 2026, zoals in de mail): gemeente licht blauw vlak, Landelijk omlijnd */
+  .ed-lab { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px 2px; margin-right: 8px; border: 1px solid #E6E7F8; background: #E6E7F8; color: #0008B8; }
+  .ed-lab-landelijk { background: none; border-color: #D9DCE0; color: var(--labeltekst); }
   .ed-item h6 { font-family: var(--serif); font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
   .ed-item h6 a { color: var(--inkt); text-decoration: none; }
   .ed-item h6 a::after { content: " \2197"; color: var(--accent); font-family: var(--sans); font-size: .8em; }
@@ -554,6 +557,15 @@
   @media (max-width: 600px) {
     .mailtelefoon { --mt-b: 290px; --mt-h: 480px; }
   }
+
+  .opening .snelaanmeld { margin-top: 28px; }
+  .snelaanmeld .zoek { min-width: 0; flex: 1; }
+  .aanmeld-raster .snel-hint { color: var(--tekst, #141414); background: #eef0fb; border-left: 3px solid var(--accent); padding: 12px 14px; }
+  @media (max-width: 560px) {
+    .snelaanmeld .zoekrij { flex-direction: column; gap: 8px; }
+    .snelaanmeld .zoek { flex: none; border-right: 1px solid rgb(184, 188, 194); border-radius: var(--hoek); }
+    .snelaanmeld .zoekrij .knop { border-radius: var(--hoek); justify-content: center; }
+  }
 </style>
 </head>
 <body class="gemeentepagina">
@@ -580,7 +592,7 @@
         <p class="klein">Geen betaalgegevens nodig. Daarna € 4 per maand of € 40 per jaar; de proef stopt vanzelf. <a href="#voorbeeld">Bekijk eerst een voorbeeld</a></p>
       </div>
       <div class="vb-paneel">
-        <figure class="mailtelefoon" data-mail="voorbeeld/s-hertogenbosch/s-hertogenbosch-ruimte-duurzaamheid.html"><div class="mt-toestel"></div></figure>
+        <figure class="mailtelefoon" data-mail="voorbeeld/s-hertogenbosch/telefoon/s-hertogenbosch-ruimte-duurzaamheid.html"><div class="mt-toestel"></div></figure>
       </div>
     </div>
   </div>
@@ -608,7 +620,7 @@
         <p class="uitleg">Zo zag de editie van maandag 2 november 2026 eruit in &#x27;s-Hertogenbosch. Zo komt hij ook in je mail.</p>
       </div>
       <div class="vb-raster" data-voorbeeld="{&quot;map&quot;: &quot;s-hertogenbosch&quot;, &quot;bestanden&quot;: [[&quot;s-hertogenbosch-ruimte-duurzaamheid&quot;, &quot;s-hertogenbosch-ruimte-duurzaamheid.html&quot;, &quot;Ruimte, Duurzaamheid &amp; Groen&quot;]], &quot;bron&quot;: &quot;&#x27;s-Hertogenbosch&quot;}">
-        <ul class="vb-inhoud"><li>In één oogopslag<span>De hoofdpunten van de week</span></li><li>Deze week in de raad<span>Besluiten, moties, brieven en raadsvragen</span></li><li>In het nieuws<span>Lokaal en landelijk</span></li><li>Vooruitblik<span>De komende twee weken</span></li></ul><p class="vb-noot">Hier zie je één dossier. Als lezer kies je er zelf tot 3, of het overzicht van alle dossiers.</p>
+        <ul class="vb-inhoud"><li>In één oogopslag<span>De hoofdpunten van de week</span></li><li>Vorige week in de raad<span>Besluiten, moties, brieven en raadsvragen</span></li><li>In het nieuws<span>Lokaal en landelijk</span></li><li>Vooruitblik<span>De komende twee weken</span></li></ul><p class="vb-noot">Hier zie je één dossier. Als lezer kies je er zelf tot 3, of het overzicht van alle dossiers.</p>
         <div class="vb-paneel"><div class="venster"><div class="vb-label">Voorbeeld</div><iframe id="voorbeeld-mail" title="Voorbeeldeditie" src="voorbeeld/s-hertogenbosch/s-hertogenbosch-ruimte-duurzaamheid.html" loading="lazy"></iframe></div></div>
       </div>
     </div>
@@ -638,7 +650,7 @@
         <p class="bovenregel">Aanmelden</p>
         <h2>Aanmelden voor &#x27;s-Hertogenbosch</h2>
         <p>&#x27;s-Hertogenbosch staat klaar: meld je aan, dan krijg je de nieuwsbrief vanaf volgende week. De proef duurt 8 edities. Wil je daarna door, dan krijg je in week 7 een knop om te betalen; anders stopt de wekelijkse mail vanzelf en krijg je nog 3 keer een korte maandmail met de hoofdpunten, die je ook kunt afzeggen.</p>
-        <p class="privacy">Je naam, e-mailadres en keuze gebruik ik alleen om je de nieuwsbrief te sturen. Lees in de <a href="privacy.html">privacytekst</a> welke diensten ik gebruik en wat je rechten zijn. Na de gratis periode gelden de <a href="voorwaarden.html">voorwaarden</a>.</p>
+        <p class="privacy">Je e-mailadres en keuze gebruik ik alleen om je de nieuwsbrief te sturen. Lees in de <a href="privacy.html">privacytekst</a> welke diensten ik gebruik en wat je rechten zijn. Na de gratis periode gelden de <a href="voorwaarden.html">voorwaarden</a>.</p>
       </div>
       <div class="formulier"><iframe data-tally-src="https://tally.so/embed/gbeaWd?gemeente=s-hertogenbosch&maat=groot&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Aanmelden"></iframe></div>
     </div>
@@ -691,8 +703,10 @@
       document.getElementById('voorbeeld-mail').src = b.getAttribute('data-src');
     });
   });
-  document.querySelectorAll('iframe[data-tally-src]').forEach(function (f) { f.src = f.getAttribute('data-tally-src'); });
-  var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js'; document.body.appendChild(s);
+  // Tally zelf het formulier laten laden: alleen dan groeit het vak mee met het formulier (1 dec 2026)
+  var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js';
+  s.onload = function () { if (window.Tally) Tally.loadEmbeds(); };
+  document.body.appendChild(s);
 
   // Beweging, zoals op de voorpagina
   (function () {
