@@ -588,7 +588,7 @@
         <p class="bovenregel">Gemeenteraad Veenendaal</p>
         <h1>Elke maandag weten wat er in de raad van <em style="white-space: nowrap">Veenendaal</em> speelt.</h1>
         <p class="intro">Per dossier dat jij volgt: wat de raad besloot, welke brieven en antwoorden het college stuurde, het lokale nieuws, en wat er de komende weken op de agenda staat. In gewone taal, met een link naar elke bron.</p>
-        <a class="knop" href="#aanmelden">Probeer 8 weken gratis<span class="pijl" aria-hidden="true">&rarr;</span></a>
+        <form class="zoekvak snelaanmeld" data-snel><label for="snel-adres" class="zoeklabel">Je e-mailadres</label><div class="zoekrij"><input id="snel-adres" class="zoek" type="email" required placeholder="naam@organisatie.nl" autocomplete="email"><button class="knop" type="submit">Probeer 8 weken gratis<span class="pijl" aria-hidden="true">&rarr;</span></button></div></form>
         <p class="klein">Geen betaalgegevens nodig. Daarna € 4 per maand of € 40 per jaar; de proef stopt vanzelf. <a href="#voorbeeld">Bekijk eerst een voorbeeld</a></p>
       </div>
       <div class="vb-paneel">
@@ -649,7 +649,7 @@
       <div class="sectiekop">
         <p class="bovenregel">Aanmelden</p>
         <h2>Aanmelden voor Veenendaal</h2>
-        <p>Veenendaal staat klaar: meld je aan, dan krijg je de nieuwsbrief vanaf volgende week. De proef duurt 8 edities. Wil je daarna door, dan krijg je in week 7 een knop om te betalen; anders stopt de wekelijkse mail vanzelf en krijg je nog 3 keer een korte maandmail met de hoofdpunten, die je ook kunt afzeggen.</p>
+        <p>Veenendaal staat klaar: meld je aan, dan krijg je de nieuwsbrief vanaf volgende week. Na 8 edities stopt de mail vanzelf, tenzij je zelf kiest om door te gaan.</p><p class="snel-hint" data-snel-hint hidden><strong>Je adres staat al ingevuld.</strong> Kies tot 3 dossiers en klik op Aanmelden.</p>
         <p class="privacy">Je e-mailadres en keuze gebruik ik alleen om je de nieuwsbrief te sturen. Lees in de <a href="privacy.html">privacytekst</a> welke diensten ik gebruik en wat je rechten zijn. Na de gratis periode gelden de <a href="voorwaarden.html">voorwaarden</a>.</p>
       </div>
       <div class="formulier"><iframe data-tally-src="https://tally.so/embed/gbeaWd?gemeente=veenendaal&maat=middel&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Aanmelden"></iframe></div>
@@ -740,6 +740,26 @@
       zodraZichtbaar(groep, function () { kinderen.forEach(function (k) { k.classList.add('zichtbaar'); }); });
     });
   })();
+</script><script>
+  // Snel aanmelden: het adres van boven gaat mee naar het formulier onderaan
+  document.querySelectorAll('form[data-snel]').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var adres = f.querySelector('input[type=email]').value.trim();
+      var frame = document.querySelector('iframe[data-tally-src]');
+      if (frame && adres) {
+        // Tally heeft het vak al opgezet (meegroeien); alleen het adres aan de bestaande link toevoegen
+        var basis = (frame.src || frame.getAttribute('data-tally-src')).replace(/&adres=[^&]*/, '');
+        var extra = '&adres=' + encodeURIComponent(adres);
+        // ook in data-tally-src, voor als Tally het vak nog moet laden
+        frame.setAttribute('data-tally-src', frame.getAttribute('data-tally-src').replace(/&adres=[^&]*/, '') + extra);
+        if (frame.src) frame.src = basis + extra;
+      }
+      var hint = document.querySelector('[data-snel-hint]');
+      if (hint) hint.hidden = false;
+      document.getElementById('aanmelden').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
 </script>
 <script src="/telefoon.js" defer></script>
 </body>
