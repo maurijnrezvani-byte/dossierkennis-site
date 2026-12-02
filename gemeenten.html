@@ -134,6 +134,9 @@
   @media (max-width: 600px) { .tekst h1 { font-size: 34px; } }
 
 
+  .maker { display: flex; gap: 20px; align-items: flex-start; }
+  .maker img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 4px; }
+  @media (max-width: 480px) { .maker { flex-direction: column; } .maker img { width: 96px; height: 96px; } }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
   .tabs button { font-family: var(--sans); font-size: 14px; font-weight: 700; cursor: pointer;
